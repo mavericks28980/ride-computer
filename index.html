@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ride computer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e4f222">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ride">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="dash" data-state="idle">
+
+<main id="ride">
+  <header>
+    <p id="gps" role="status">GPS off</p>
+    <button id="btn-view" class="quiet">Map</button>
+    <button id="btn-route" class="quiet">Route</button>
+    <button id="btn-menu" class="quiet">More</button>
+  </header>
+
+  <section id="speed" aria-label="Current speed">
+    <p id="speed-num"><span id="speed-int">0</span><span id="speed-dec">.0</span></p>
+    <p id="speed-unit">km/h</p>
+  </section>
+
+  <section id="mapbox" aria-label="Map">
+    <div id="map"></div>
+    <button id="btn-centre" hidden>Re-centre</button>
+    <p id="offroute" hidden>Off route</p>
+  </section>
+
+  <dl id="stats">
+    <div class="maponly"><dt>Speed <i class="u-speed"></i></dt><dd id="s-speed">0.0</dd></div>
+    <div><dt>Distance <i class="u-dist"></i></dt><dd id="s-dist">0.00</dd></div>
+    <div><dt>Time</dt><dd id="s-time">0:00</dd></div>
+    <div><dt>Calories <i>kcal</i></dt><dd id="s-kcal">0</dd></div>
+    <div class="avg"><dt>Average <i class="u-speed"></i></dt><dd id="s-avg">0.0</dd></div>
+    <div class="togo"><dt>To go <i class="u-dist"></i></dt><dd id="s-togo">0.0</dd></div>
+  </dl>
+
+  <nav id="controls">
+    <button id="btn-start" class="go">Start</button>
+    <button id="btn-pause" class="hold">Pause</button>
+    <button id="btn-resume" class="go">Resume</button>
+    <button id="btn-end" class="stop">End ride</button>
+  </nav>
+</main>
+
+<p id="toast" role="alert" hidden></p>
+
+<dialog id="dlg-end">
+  <h2>End this ride?</h2>
+  <button id="end-yes" class="stop">End ride</button>
+  <button id="end-no" class="plain">Keep riding</button>
+</dialog>
+
+<dialog id="dlg-route" class="sheet">
+  <form id="route-form">
+    <h2>Your route</h2>
+    <div id="stops"></div>
+    <button type="button" id="add-stop" class="link">Add a stop on the way</button>
+    <p id="route-msg" role="status"></p>
+    <button class="go">Show route</button>
+    <button type="button" id="route-clear" class="plain">Remove route</button>
+    <button type="button" class="plain" data-close>Close</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-menu" class="sheet">
+  <h2>Settings</h2>
+  <label for="set-weight">Your weight in kg</label>
+  <input id="set-weight" type="number" inputmode="decimal" min="25" max="250" step="0.5">
+  <p class="hint">Used to estimate calories.</p>
+  <label for="set-units">Units</label>
+  <select id="set-units"><option value="km">Kilometres</option><option value="mi">Miles</option></select>
+  <label for="set-theme">Screen</label>
+  <select id="set-theme"><option value="day">Day (brightest)</option><option value="night">Night</option><option value="auto">Follow phone</option></select>
+  <label for="set-key">Google Maps API key</label>
+  <input id="set-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Empty: free OpenStreetMap">
+  <p class="hint">Paste a key to use Google Maps. It is kept only on this phone.</p>
+  <h2>Past rides</h2>
+  <ul id="history"></ul>
+  <p><a href="?demo=1" id="demo-link">Try a simulated ride</a></p>
+  <button class="go" id="menu-done">Done</button>
+</dialog>
+
+<section id="summary" hidden>
+  <h1 id="sum-title">Ride complete</h1>
+  <p id="sum-when"></p>
+  <p id="sum-big"><span id="sum-dist"></span> <span class="u-dist"></span></p>
+  <svg id="sum-track" role="img" aria-label="Shape of your ride"></svg>
+  <table id="sum-table"><tbody></tbody></table>
+  <div id="sum-splits"></div>
+  <div id="sum-actions">
+    <button id="sum-share" class="plain">Share</button>
+    <button id="sum-delete" class="plain">Delete</button>
+    <button id="sum-done" class="go">Done</button>
+  </div>
+</section>
+
+<script src="vendor/leaflet.js"></script>
+<script src="engine.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
